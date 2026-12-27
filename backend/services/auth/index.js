@@ -22,6 +22,8 @@ app.use(express.json());  // middleware to parse JSON request bodies
 
 app.use("/", router);  // Use the router defined in routes/index.js for handling requests
 
+app.get("/api/me",protect,getCurrentUser);
+
 app.get("/", (req, res) => {
     res.send("Auth service is running");
 });
