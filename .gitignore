@@ -57,6 +57,7 @@ Thumbs.db
 # Firebase
 # =========================
 serviceAccountKey.json
+servicAccountKey.json
 firebase-adminsdk*.json
 
 # =========================

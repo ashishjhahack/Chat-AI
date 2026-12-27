@@ -12,7 +12,7 @@ export const login = async (req, res) => {
             firebaseUid: decoded.uid
         })
 
-        if (!user) {
+        if (!user) {    // If the user does not exist in the database, create a new user
             user = await User.create({
                 firebaseUid: decoded.uid,
                 name: decoded.name,
@@ -39,7 +39,7 @@ export const login = async (req, res) => {
 
 
 
-        res.cookie("session", sessionId, {
+        res.cookie("session", sessionId, {    // Set a cookie named "session" with the sessionId value. This cookie will be sent to the client and stored in the browser for 7 days.
             httpOnly: true,
             secure: false,
             sameSite: "strict",
