@@ -22,6 +22,8 @@ export const login = async (req, res) => {
         }
 
         const sessionId = crypto.randomUUID()
+        // Store the session ID in Redis with an expiration time of 7 days. The session ID is associated with the user's ID, and the session data is stored as a JSON string.
+        // using Redis because it is a fast, in-memory data store that is well-suited for managing session data. It allows for quick retrieval and expiration of session information, making it ideal for handling user sessions in a scalable way.
         await redis.set(`user-session-${user?._id}`,
             sessionId
             , "EX", 7 * 24 * 60 * 60)
@@ -38,8 +40,8 @@ export const login = async (req, res) => {
 
 
 
-
-        res.cookie("session", sessionId, {    // Set a cookie named "session" with the sessionId value. This cookie will be sent to the client and stored in the browser for 7 days.
+        // Set a cookie named "session" with the sessionId value. This cookie will be sent to the client and stored in the browser for 7 days.
+        res.cookie("session", sessionId, {  
             httpOnly: true,
             secure: false,
             sameSite: "strict",

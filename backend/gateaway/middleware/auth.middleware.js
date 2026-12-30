@@ -1,6 +1,6 @@
 import redis from "../../shared/redis/redis.js"
 
-// This middleware is used to
+// middleware to protect routes and check if user is authenticated and also to get the user data from redis and store it in req.user   
 const protect=async (req,res,next) => {
     try {
         const sessionId=req.cookies?.session
