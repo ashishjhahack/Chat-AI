@@ -1,5 +1,11 @@
-import api from '../../utils/axios.js'
+import api from "../../utils/axios"
 
-const updateConversation = (conversationId, data = {}) => api.patch(`/conversation/${conversationId}`, data)
-
-export default updateConversation
+export const updateConversation=async (payload) => {
+    try {
+        const {data}=await api.post("/api/chat/update-conversation",payload)
+        return data
+    } catch (error) {
+       console.log(error)
+       return []
+    }
+}

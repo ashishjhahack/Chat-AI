@@ -1,5 +1,12 @@
-import api from '../../utils/axios.js'
+import api from "../../utils/axios"
 
-const createOrder = (data = {}) => api.post('/payment/order', data)
-
-export default createOrder
+export const createOrder=async (plan) => {
+    try {
+        const {data}=await api.post("/api/billing/create",{plan})
+        console.log(data)
+        return data
+    } catch (error) {
+        console.log(error)
+        return []
+    }
+}

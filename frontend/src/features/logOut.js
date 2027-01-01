@@ -1,5 +1,12 @@
-import api from '../../utils/axios.js'
+import api from '../../utils/axios'
 
-const logOut = () => api.get('/auth/logout')
+async function logOut() {
+try {
+    const {data}=await api.get("/api/auth/logout")
+    console.log(data)
+} catch (error) {
+    console.log(error)
+}
+}
 
 export default logOut

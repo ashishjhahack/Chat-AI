@@ -1,5 +1,12 @@
-import api from '../../utils/axios.js'
+import api from "../../utils/axios"
 
-const verifyPayment = (data = {}) => api.post('/payment/verify', data)
-
-export default verifyPayment
+export const verifyPayment=async (payload) => {
+    try {
+        const {data}=await api.post("/api/billing/verify",payload)
+        console.log(data)
+        return data
+    } catch (error) {
+        console.log(error)
+        return []
+    }
+}
